@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{2F1A3B4C-5D6E-4F70-8A9B-0C1D2E3F4051}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core">
+      <UniqueIdentifier>{3A2B4C5D-6E7F-4081-9B2C-1D2E3F405162}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\gui">
+      <UniqueIdentifier>{4B3C5D6E-7F80-4192-8C3D-2E3F40516273}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party">
+      <UniqueIdentifier>{5C4D6E7F-8091-42A3-9D4E-3F4051627384}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party\imgui">
+      <UniqueIdentifier>{6D5E7F80-91A2-43B4-8E5F-405162738495}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party\glfw">
+      <UniqueIdentifier>{7E6F8091-A2B3-44C5-9F60-516273849506}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\core\dataTypes.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="..\src\core\fileStorage.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="..\src\core\library.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="..\src\core\textUtils.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="..\src\gui\guiApp.h"><Filter>src\gui</Filter></ClInclude>
+    <ClCompile Include="..\src\core\fileStorage.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="..\src\core\library.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="..\src\core\textUtils.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="..\src\gui\guiMain.cpp"><Filter>src\gui</Filter></ClCompile>
+    <ClCompile Include="..\src\gui\guiRecords.cpp"><Filter>src\gui</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\third_party\imgui\imconfig.h"><Filter>third_party\imgui</Filter></ClInclude>
+    <ClInclude Include="..\third_party\imgui\imgui.h"><Filter>third_party\imgui</Filter></ClInclude>
+    <ClInclude Include="..\third_party\imgui\imgui_internal.h"><Filter>third_party\imgui</Filter></ClInclude>
+    <ClInclude Include="..\third_party\imgui\backends\imgui_impl_glfw.h"><Filter>third_party\imgui</Filter></ClInclude>
+    <ClInclude Include="..\third_party\imgui\backends\imgui_impl_opengl3.h"><Filter>third_party\imgui</Filter></ClInclude>
+    <ClInclude Include="..\third_party\imgui\misc\cpp\imgui_stdlib.h"><Filter>third_party\imgui</Filter></ClInclude>
+    <ClCompile Include="..\third_party\imgui\imgui.cpp"><Filter>third_party\imgui</Filter></ClCompile>
+    <ClCompile Include="..\third_party\imgui\imgui_draw.cpp"><Filter>third_party\imgui</Filter></ClCompile>
+    <ClCompile Include="..\third_party\imgui\imgui_tables.cpp"><Filter>third_party\imgui</Filter></ClCompile>
+    <ClCompile Include="..\third_party\imgui\imgui_widgets.cpp"><Filter>third_party\imgui</Filter></ClCompile>
+    <ClCompile Include="..\third_party\imgui\backends\imgui_impl_glfw.cpp"><Filter>third_party\imgui</Filter></ClCompile>
+    <ClCompile Include="..\third_party\imgui\backends\imgui_impl_opengl3.cpp"><Filter>third_party\imgui</Filter></ClCompile>
+    <ClCompile Include="..\third_party\imgui\misc\cpp\imgui_stdlib.cpp"><Filter>third_party\imgui</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\third_party\glfw\include\GLFW\glfw3.h"><Filter>third_party\glfw</Filter></ClInclude>
+    <ClCompile Include="..\third_party\glfw\src\context.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\init.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\input.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\monitor.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\platform.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\vulkan.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\window.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\egl_context.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\osmesa_context.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\null_init.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\null_monitor.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\null_window.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\null_joystick.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\win32_init.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\win32_joystick.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\win32_monitor.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\win32_module.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\win32_thread.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\win32_time.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\win32_window.c"><Filter>third_party\glfw</Filter></ClCompile>
+    <ClCompile Include="..\third_party\glfw\src\wgl_context.c"><Filter>third_party\glfw</Filter></ClCompile>
+  </ItemGroup>
+</Project>
