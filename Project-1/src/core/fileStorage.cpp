@@ -28,7 +28,7 @@ constexpr char JOURNAL_MAGIC[8] = {'L', 'I', 'B', 'J', 'R', 'N', 'L', '1'};
 constexpr char SAVE_FAILED[] = "Save failed. ";
 constexpr char FINISH_FAILED[] = "Cannot finish the interrupted save. ";
 
-/* reserved held a type marker in older versions; it is written as zeros and not checked. */
+// reserved held a type marker in older versions; it is written as zeros and not checked.
 struct FileHeader
 {
 	char reserved[FILE_RESERVED_SIZE];

@@ -34,8 +34,8 @@ constexpr float FIELD_WIDTH = 300.0f;
 constexpr float FIND_WIDTH = 130.0f;
 constexpr float LABEL_WIDTH = 160.0f;
 constexpr float TABLE_MIN_INNER_WIDTH = 560.0f;
-constexpr float TABLE_PRICE_WIDTH = 108.0f; /* fits "9999.99 EUR" at 16 px */
-constexpr float TABLE_GENRE_WIDTH = 160.0f; /* fits "Crime and mystery" at 16 px */
+constexpr float TABLE_PRICE_WIDTH = 108.0f; // fits "9999.99 EUR" at 16 px
+constexpr float TABLE_GENRE_WIDTH = 160.0f; // fits "Crime and mystery" at 16 px
 constexpr char BAD_YEAR_FROM[] = "Year from is not a whole number.";
 constexpr char BAD_YEAR_TO[] = "Year to is not a whole number.";
 constexpr char BAD_PRICE_FROM[] = "Price from is not a valid price.";
@@ -863,7 +863,7 @@ void guiRecordsDrawDialogs(void)
 							ImVec2(0.5f, 0.5f));
 	if (!ImGui::BeginPopupModal(popup.c_str(), nullptr, ImGuiWindowFlags_AlwaysAutoResize))
 		return;
-	/* Close the popup in its own scope after an external reset. */
+	// Close the popup in its own scope after an external reset.
 	if (modal == Modal::None)
 	{
 		ImGui::CloseCurrentPopup();

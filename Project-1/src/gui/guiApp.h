@@ -37,7 +37,7 @@ enum class PaneId
 	Readers
 };
 
-/* One caption per delete criterion, in the order of BookDeleteKey and ReaderDeleteKey. */
+// One caption per delete criterion, in the order of BookDeleteKey and ReaderDeleteKey.
 constexpr int DELETE_KINDS = 4;
 constexpr const char *const BOOK_DELETE_KEYS[DELETE_KINDS] = {"ISBN", "title", "year range",
 															  "price range"};
@@ -57,4 +57,4 @@ void guiRecordsSortBooks(BookSortKey key, bool descending);
 void guiRecordsSortReaders(ReaderSortKey key, bool descending);
 bool guiRecordsHasSelection(PaneId id);
 
-#endif /* GUI_APP_H */
+#endif

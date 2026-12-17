@@ -92,7 +92,7 @@ struct Reader
 	Loan loan;
 };
 
-/* Sentinel bounds so 0 is still searchable. */
+// Sentinel bounds so 0 is still searchable.
 struct Range
 {
 	int32_t from;
@@ -176,4 +176,4 @@ static_assert(sizeof(Loan) == 40, "Loan size");
 static_assert(sizeof(Reader) == 128, "Reader size");
 static_assert((int64_t)MAX_BOOKS * PRICE_CENTS_MAX <= INT32_MAX, "Price totals fit int32_t");
 
-#endif /* DATA_TYPES_H */
+#endif

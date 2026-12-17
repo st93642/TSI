@@ -43,7 +43,6 @@ bool libraryCheckBookTitle(const char *title, char *error);
 
 bool libraryAddBook(Library *library, const Book *book, char *error);
 bool libraryEditBook(Library *library, const Book *book, char *error);
-/* nullptr when the delete is allowed, otherwise the reason to show. */
 const char *libraryBookDeleteRefusal(const Library *library, const char *isbn);
 const char *libraryShownBookDeleteRefusal(const Library *library, const BookFilter *filter);
 bool libraryDeleteBook(Library *library, const char *isbn, char *error);
@@ -71,13 +70,11 @@ enum ReaderDeleteKey
 	ReaderDeleteByBorrowed = 3
 };
 
-/* Counts matching records; an empty criterion returns 0. */
 size_t libraryCountBooksBy(const Library *library, BookDeleteKey key, const char *text,
 						   Range range);
 size_t libraryCountReadersBy(const Library *library, ReaderDeleteKey key, const char *text,
 							 DateRange range);
 
-/* Deletes records matching the criterion; fails if any matching book is borrowed. */
 bool libraryDeleteBooksBy(Library *library, BookDeleteKey key, const char *text, Range range,
 						  size_t *deleted, char *error);
 bool libraryDeleteReadersBy(Library *library, ReaderDeleteKey key, const char *text,
@@ -90,4 +87,4 @@ bool libraryDeleteReader(Library *library, const char *code, char *error);
 bool libraryDeleteShown(Library *library, const ReaderFilter *filter, char *error);
 const Reader *libraryReaderByCode(const Library *library, const char *code);
 
-#endif /* LIBRARY_H */
+#endif

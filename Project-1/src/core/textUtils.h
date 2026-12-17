@@ -8,9 +8,7 @@
 #include <string>
 
 bool isDigit(char c);
-/* On false, the output is unchanged. */
 bool parseIntText(const char *text, int32_t *value);
-/* On false, the output is unchanged. */
 bool parsePrice(const char *text, int32_t *cents);
 std::string formatPrice(int32_t cents);
 int32_t compareInt32(int32_t left, int32_t right);
@@ -21,8 +19,7 @@ std::string format(const char *fmt, ...);
 bool failf(char *error, const char *format, ...);
 
 bool isValidDate(Date date);
-/* On false, the output is unchanged. */
 bool parseDate(const char *text, Date *date);
 std::string formatDate(Date date);
 
-#endif /* TEXT_UTILS_H */
+#endif

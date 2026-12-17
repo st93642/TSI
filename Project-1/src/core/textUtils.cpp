@@ -42,7 +42,6 @@ static int foldAscii(char c)
 	return tolower((unsigned char)c);
 }
 
-/* Reads unsigned digits; returns where they end, or NULL for no digits or int32_t overflow. */
 static const char *parseDigits(const char *text, int32_t *value)
 {
 	const std::from_chars_result result = std::from_chars(text, text + strlen(text), *value);
@@ -151,7 +150,6 @@ bool isValidDate(Date date)
 		   date.day <= monthDays(date.year, date.month);
 }
 
-/* Accept exactly DD.MM.YYYY with ASCII digits and leading zeros. */
 bool parseDate(const char *text, Date *date)
 {
 	if (strlen(text) != 10 || text[2] != '.' || text[5] != '.')

@@ -256,33 +256,44 @@ static void filterBooks(const Library *library, BookView *view)
 	}
 }
 
-/* Stable binary insertion sort. */
-template <typename Compare> static void sortIndexes(size_t *indexes, size_t count, Compare compare)
+template <typename Compare>
+static void mergeRuns(size_t *indexes, size_t *scratch, size_t count, size_t mid, Compare compare)
 {
-	for (size_t i = 1; i < count; ++i)
+	for (size_t i = 0; i < count; ++i)
+		scratch[i] = indexes[i];
+	size_t left = 0;
+	size_t right = mid;
+	size_t at = 0;
+	while (left < mid && right < count)
 	{
-		const size_t value = indexes[i];
-		size_t lo = 0;
-		size_t hi = i;
-		while (lo < hi)
-		{
-			const size_t mid = lo + (hi - lo) / 2;
-			if (compare(indexes[mid], value) <= 0)
-				lo = mid + 1;
-			else
-				hi = mid;
-		}
-		for (size_t j = i; j > lo; --j)
-			indexes[j] = indexes[j - 1];
-		indexes[lo] = value;
+		if (compare(scratch[right], scratch[left]) < 0)
+			indexes[at++] = scratch[right++];
+		else
+			indexes[at++] = scratch[left++];
 	}
+	while (left < mid)
+		indexes[at++] = scratch[left++];
+	while (right < count)
+		indexes[at++] = scratch[right++];
+}
+
+template <typename Compare>
+static void sortIndexes(size_t *indexes, size_t count, size_t *scratch, Compare compare)
+{
+	if (count < 2)
+		return;
+	const size_t mid = count / 2;
+	sortIndexes(indexes, mid, scratch, compare);
+	sortIndexes(indexes + mid, count - mid, scratch, compare);
+	mergeRuns(indexes, scratch, count, mid, compare);
 }
 
 void libraryRefreshView(const Library *library, BookView *view)
 {
 	const int32_t sign = view->descending ? -1 : 1;
+	size_t scratch[MAX_BOOKS];
 	filterBooks(library, view);
-	sortIndexes(view->indexes, view->count, [&](size_t left, size_t right)
+	sortIndexes(view->indexes, view->count, scratch, [&](size_t left, size_t right)
 				{ return sign * compareBookIndexes(library, left, right, view->sortKey); });
 }
 
@@ -505,7 +516,8 @@ static int32_t compareReaderIndexes(const Library *library, size_t left, size_t 
 void libraryRefreshView(const Library *library, ReaderView *view)
 {
 	const int32_t sign = view->descending ? -1 : 1;
+	size_t scratch[MAX_READERS];
 	filterReaders(library, view);
-	sortIndexes(view->indexes, view->count, [&](size_t left, size_t right)
+	sortIndexes(view->indexes, view->count, scratch, [&](size_t left, size_t right)
 				{ return sign * compareReaderIndexes(library, left, right, view->sortKey); });
 }
