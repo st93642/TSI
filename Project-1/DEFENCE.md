@@ -1,9 +1,10 @@
 # Project defence brief: Library, Ind_proj_93642
 
-**Updated:** 17 December 2026.
+**Updated:** 19 December 2026.
 **Code described:** the current sources in `C:\Users\Admin\Ind_proj_93642\src` (10 source files,
 2,862 lines, 152 function definitions in the five `.cpp` files).
-**Purpose:** a short brief for the oral defence. The full detail, with one entry per function, is in
+**Purpose:** a short brief for the oral defence, with a live run-through order and a map of
+where each function is. The full detail, with one entry per function, is in
 [MANPAGE.md](MANPAGE.md) and in the Russian [MANPAGE_RU.md](MANPAGE_RU.md).
 
 ## Contents
@@ -13,10 +14,11 @@
 3. [Key design decisions](#3-key-design-decisions)
 4. [Build, run and test](#4-build-run-and-test)
 5. [Main numbers](#5-main-numbers)
-6. [A short demonstration](#6-a-short-demonstration)
-7. [Likely questions and short answers](#7-likely-questions-and-short-answers)
-8. [Additional questions](#8-additional-questions)
-9. [Top 6 to rehearse word for word](#9-top-6-to-rehearse-word-for-word)
+6. [Live run-through](#6-live-run-through)
+7. [Where each function is](#7-where-each-function-is)
+8. [Likely questions and short answers](#8-likely-questions-and-short-answers)
+9. [Additional questions](#9-additional-questions)
+10. [Top 6 to rehearse word for word](#10-top-6-to-rehearse-word-for-word)
 
 ## 1. What the project does
 
@@ -160,23 +162,61 @@ in chapter 6 of the report and in the man pages.
 | Sort | Stable merge sort, about 0.09 ms by price, 0.07 ms by year and 0.25 ms by title for the 990 books of `data_large` (Linux Release, 15.12.2026, report 4.2) |
 | History | No git in the project folder. The report counts 378 commits on 26 days up to 18.11.2026 from an archive |
 
-## 6. A short demonstration
+## 6. Live run-through
 
-Work on a copy of `data_demo`, never on the only data.
+The lecturer will probably ask me to run the program and show it working. This is the order to
+follow. Every step names the function behind it, so the next question "where is that in the code"
+has its answer ready.
 
-| Step | Action | Expected |
-| --- | --- | --- |
-| 1 | Open the copy | 5 books, 3 readers, statistics 149.97, 29.99, 2 loans, 83.33 |
-| 2 | Books, Title, type `THE` | Only "Wolves of the Calla", "Showing 1 of 5 books." |
-| 3 | Clear, click Price twice | 44.61, 38.72, 33.05, 19.32, 14.27 |
-| 4 | Add a book with ISBN `123` | "The ISBN must be 13 digits." |
-| 5 | Add ISBN `0000000000001`, year 2020, then Edit R03 and lend it that book | Accepted, Loans 3 |
-| 6 | Select the new book, Delete | "Cannot delete a book that is currently borrowed." |
-| 7 | Books, Delete by, By year range, 2020 to 2020 | "1 book matches.", Delete refused for the same reason |
-| 8 | Return the book (clear Book ISBN of R03), delete the book, Save | Changes kept after a restart |
-| 9 | Make a change and close | "Save changes before closing?" with Save, Discard and Cancel |
+### 6.1 Before the defence
 
-Refused inputs to rehearse, from the rules in report Table 8:
+1. Build once in the project root, in a Developer PowerShell:
+
+   ```text
+   cmake --preset vs
+   cmake --build --preset vs-release
+   ```
+
+   Or open `individualProject.sln` and build Release x64.
+2. Make a copy of the demo data, so the real `data_demo` stays as it is:
+
+   ```text
+   Copy-Item data_demo data_defence -Recurse
+   ```
+
+3. Start the program on the copy:
+
+   ```text
+   .\build\vs\Release\individualProjectGui.exe data_defence
+   ```
+
+   In Visual Studio type `data_defence` in the command line arguments box and press F5.
+4. Keep Visual Studio open with `src` loaded. Ctrl+G jumps to a line number and Ctrl+, finds a
+   function by name.
+
+### 6.2 Run-through order
+
+| Step | What I do | What she sees | Code behind it |
+| --- | --- | --- | --- |
+| 1 | Start the program on `data_defence` | 5 books, 3 readers, statistics 149.97, 29.99, 2 loans, 83.33 | `main` (guiMain.cpp:388), `libraryLoad` (fileStorage.cpp:370) |
+| 2 | Show the layout | Books left, Readers right, statistics below, menu File, Books, Readers | `drawFrame` (guiMain.cpp:230), `drawStats` (guiMain.cpp:212) |
+| 3 | Books filter Title, type `THE` | Only "Wolves of the Calla", "Showing 1 of 5 books." | `runSearch` (guiRecords.cpp:251), `containsFolded` (textUtils.cpp:104) |
+| 4 | Switch the filter to Price, from `20` to `40` | 38.72 and 33.05, "Showing 2 of 5 books." | `bookMatches` (library.cpp:67) |
+| 5 | Books, Show all, then click the Price header twice | 44.61, 38.72, 33.05, 19.32, 14.27 | `applySort` (guiRecords.cpp:610), `sortIndexes` (library.cpp:281) |
+| 6 | Books, Sort, Year | Books ordered by year, equal years keep their stored order | `drawSortMenu` (guiMain.cpp:97), `mergeRuns` (library.cpp:260) |
+| 7 | Add a book with ISBN `123` | "The ISBN must be 13 digits." | `submitBook` (guiRecords.cpp:337), `isValidIsbn13` (library.cpp:15) |
+| 8 | Add ISBN `0000000000001`, any title, year 2020, price 10 | Accepted, 6 books, "Unsaved changes" in the menu bar | `libraryAddBook` (library.cpp:125) |
+| 9 | Edit reader R03 and lend the new book | Accepted, Loans 3 | `libraryEditReader` (library.cpp:383), `validateReaderLoan` (library.cpp:353) |
+| 10 | Select the new book and press Delete | "Cannot delete a book that is currently borrowed." | `libraryDeleteBook` (library.cpp:149), `bookHolder` (library.cpp:95) |
+| 11 | Books, Delete by, By year range, 2020 to 2020 | "1 book matches.", the delete is refused for the same reason | `drawDeleteByForm` (guiRecords.cpp:820), `libraryDeleteBooksBy` (library.cpp:228) |
+| 12 | Readers filter Borrowed with a from and to date | Only readers whose loan started in that range | `readerMatches` (library.cpp:408), `DateRange::contains` (dataTypes.h:123) |
+| 13 | Edit R03 and clear Book ISBN, delete the new book, File, Save | Loans 2, 5 books, "Saved" | `librarySave` (fileStorage.cpp:411) |
+| 14 | Close and start again on `data_defence` | The saved state is back | `libraryLoad` (fileStorage.cpp:370) |
+| 15 | Make any change and close the window | "Save changes before closing?" with Save, Discard and Cancel | `askClose` (guiMain.cpp:88), `drawUnsaved` (guiMain.cpp:182) |
+
+### 6.3 Refused inputs to show if asked
+
+From the rules in report Table 8:
 
 | Input | Expected |
 | --- | --- |
@@ -188,15 +228,165 @@ Refused inputs to rehearse, from the rules in report Table 8:
 | Reader form, borrowed `10.11.2026`, return `01.11.2026` | "The return date must not be before the date borrowed." |
 | Books, Year from `2020` to `2010` | "The from value must not be after the to value.", the previous filter stays |
 
-For the large data, pick `data_large` in the arguments drop-down: 990 books and 120 readers. Sorting
-and filtering show no visible delay (report Table 14, case 13).
+### 6.4 If she asks for more
 
-## 7. Likely questions and short answers
+- **Large data.** Start with `data_large`: 990 books and 120 readers, total value 27,143.01 EUR,
+  72 loans. Sorting and filtering show no visible delay (report Table 14, case 13).
+- **Missing folder.** `.\build\vs\Release\individualProjectGui.exe no_such_folder` shows "Could not
+  open the library." and "The data folder was not found." The exit code is 1 (`prepareLibrary` (guiMain.cpp:351)).
+- **Tests.** There are no automated tests in the project. I show the 31 manual cases in chapter 6
+  of the report.
+- **Damaged file.** Only on a copy. A file cut by one byte is refused by the length check in
+  `readTable` (fileStorage.cpp:138) and the file is not changed.
+
+## 7. Where each function is
+
+How to answer "where is this function and what does it do": name the file, jump to the line with
+Ctrl+G, then say one sentence from the table. All 152 functions are described one by one in
+[MANPAGE.md](MANPAGE.md). The line numbers below were checked against the sources on 19 December
+2026.
+
+### 8.1 Files at a glance
+
+- `src/gui/guiMain.cpp`: start, window, menu bar, statistics, Save and close.
+- `src/gui/guiRecords.cpp`: the two panes, filters, tables, forms and delete dialogs.
+- `src/core/library.cpp`: rules, lookups, add, edit, delete, filtering, merge sort, statistics.
+- `src/core/fileStorage.cpp`: load, save, journal and file checks.
+- `src/core/textUtils.cpp`: numbers, prices, dates and text compare.
+- `src/core/dataTypes.h`: the structures, the enum, the limits and the size checks.
+
+### 8.2 Start, window and menu
+
+| File and line | Function | What it does |
+| --- | --- | --- |
+| `gui/guiMain.cpp:388` | `main` | Reads the data folder argument (default `data`), opens the window, loads the data and runs the loop |
+| `gui/guiMain.cpp:351` | `prepareLibrary` | Creates or checks the folder, calls `libraryLoad` and builds both views |
+| `gui/guiMain.cpp:307` | `openWindow` | Opens the GLFW window of 1280 by 800 with OpenGL 3 |
+| `gui/guiMain.cpp:322` | `initImGui` | Sets up Dear ImGui, the font and the style |
+| `gui/guiMain.cpp:376` | `runLoop` | Waits for events and draws frames until the window closes |
+| `gui/guiMain.cpp:230` | `drawFrame` | Draws one frame: menu bar, both panes, statistics and dialogs |
+| `gui/guiMain.cpp:156` | `drawMenuBar` | Menu bar with File, Books, Readers, the saved flag and the status text |
+| `gui/guiMain.cpp:120` | `drawPaneMenu` | Books and Readers menus: Show all, Add, Edit, Delete, Delete shown, Delete by, Sort |
+| `gui/guiMain.cpp:97` | `drawSortMenu` | Sort submenu, a second click on the same key reverses the order |
+| `gui/guiMain.cpp:212` | `drawStats` | Shows the four statistics under the panes |
+| `gui/guiMain.cpp:58` | `saveFiles` | File, Save: calls `librarySave` and shows the result |
+| `gui/guiMain.cpp:88` | `askClose` | Closes at once when saved, otherwise asks about unsaved changes |
+| `gui/guiMain.cpp:182` | `drawUnsaved` | Dialog "Save changes before closing?" with Save, Discard and Cancel |
+
+### 8.3 Data model
+
+| File and line | Function | What it does |
+| --- | --- | --- |
+| `core/dataTypes.h:24` | `enum Genre` | 20 genres stored as `int32_t` |
+| `core/dataTypes.h:48` | `struct Book` | ISBN, title, year, price in cents, genre, 148 bytes |
+| `core/dataTypes.h:58` | `struct Date` | Day, month and year, 12 bytes |
+| `core/dataTypes.h:79` | `struct Loan` | Borrowed book ISBN and two nested dates, 40 bytes |
+| `core/dataTypes.h:87` | `struct Reader` | Code, surname, name and a nested `Loan`, 128 bytes |
+| `core/dataTypes.h:123` | `DateRange::contains` | Tests a date against the from and to dates, used for the borrowed range |
+| `core/dataTypes.h:163` | `struct LibraryStatistics` | Total, average, loan count and loan value |
+
+### 8.4 Validation and text
+
+| File and line | Function | What it does |
+| --- | --- | --- |
+| `core/library.cpp:15` | `isValidIsbn13` | ISBN must be exactly 13 digits |
+| `core/library.cpp:49` | `validateBookFields` | Checks ISBN, title, year 1900 to 2027, price and genre |
+| `core/library.cpp:319` | `validateReaderFields` | Checks code, surname, name and the loan dates |
+| `core/library.cpp:353` | `validateReaderLoan` | The borrowed book must exist and must not be held by another reader |
+| `core/textUtils.cpp:68` | `parsePrice` | Turns text like `19.32` into whole cents |
+| `core/textUtils.cpp:63` | `formatPrice` | Turns cents back into `19.32` |
+| `core/textUtils.cpp:153` | `parseDate` | Accepts only `DD.MM.YYYY` |
+| `core/textUtils.cpp:146` | `isValidDate` | Year 1900 to 9999 and the day within the month |
+| `core/textUtils.cpp:135` | `isLeapYear` | Leap year rule: by 4, not by 100, or by 400 |
+| `core/textUtils.cpp:94` | `compareFolded` | Compares two texts ignoring English letter case |
+| `core/textUtils.cpp:104` | `containsFolded` | Own substring search ignoring case, used by the title, surname and name filters |
+| `core/textUtils.cpp:124` | `failf` | Writes an error message into the caller's buffer and returns false |
+
+### 8.5 Records: add, edit, delete
+
+| File and line | Function | What it does |
+| --- | --- | --- |
+| `core/library.cpp:125` | `libraryAddBook` | Checks the fields and a unique ISBN, appends the book |
+| `core/library.cpp:138` | `libraryEditBook` | Replaces the book with the same ISBN after the checks |
+| `core/library.cpp:149` | `libraryDeleteBook` | Refuses a borrowed book, otherwise shifts the later books left |
+| `core/library.cpp:368` | `libraryAddReader` | Checks the fields, a unique code and the loan, appends the reader |
+| `core/library.cpp:383` | `libraryEditReader` | Replaces the reader, also lends or returns a book |
+| `core/library.cpp:396` | `libraryDeleteReader` | Deletes one reader by code |
+| `core/library.cpp:177` | `libraryDeleteShown (books)` | Deletes all books that pass the current filter |
+| `core/library.cpp:430` | `libraryDeleteShown (readers)` | Deletes all readers that pass the current filter |
+| `core/library.cpp:228` | `libraryDeleteBooksBy` | Delete by ISBN, title, year range or price range |
+| `core/library.cpp:476` | `libraryDeleteReadersBy` | Delete by code, surname, name or borrowed range |
+| `core/library.cpp:211` | `libraryCountBooksBy` | Counts the matches while the user types in the Delete by dialog |
+| `core/library.cpp:164` | `deleteBooksMatching` | One compaction loop that removes all matching books |
+| `core/library.cpp:114` | `libraryShownBookDeleteRefusal` | Refuses Delete shown when a shown book is on loan |
+
+### 8.6 Search, sort and statistics
+
+| File and line | Function | What it does |
+| --- | --- | --- |
+| `core/library.cpp:67` | `bookMatches` | Tests one book against the title, year and price filter |
+| `core/library.cpp:408` | `readerMatches` | Tests one reader against the surname, name and borrowed filter |
+| `core/library.cpp:249` | `filterBooks` | Collects the indexes of matching books in stored order |
+| `core/library.cpp:281` | `sortIndexes` | Own stable top-down merge sort of the view indexes |
+| `core/library.cpp:260` | `mergeRuns` | Merges two sorted halves, the left row wins a tie |
+| `core/library.cpp:73` | `compareBookIndexes` | Compares two books by title, year or price |
+| `core/library.cpp:291` | `libraryRefreshView (books)` | Filters and then sorts the book view |
+| `core/library.cpp:516` | `libraryRefreshView (readers)` | Filters and then sorts the reader view |
+| `core/library.cpp:85` | `libraryBookByIsbn` | Linear lookup of a book by ISBN |
+| `core/library.cpp:343` | `libraryReaderByCode` | Linear lookup of a reader by code |
+| `core/library.cpp:95` | `bookHolder` | Finds the reader who holds a given book |
+| `core/library.cpp:300` | `libraryStatistics` | Total value, average price, loan count and loan value |
+
+### 8.7 Files, load and save
+
+| File and line | Function | What it does |
+| --- | --- | --- |
+| `core/fileStorage.cpp:370` | `libraryLoad` | Finishes a pending journal, reads both files into a copy, checks it and only then replaces the data |
+| `core/fileStorage.cpp:411` | `librarySave` | Journal, then `books.bin` and `readers.bin` through `.tmp` and rename, then deletes the journal |
+| `core/fileStorage.cpp:448` | `libraryDropSave` | Removes the journal after Discard when nothing was replaced |
+| `core/fileStorage.cpp:138` | `readTable` | Reads one file and checks the header, count and exact length |
+| `core/fileStorage.cpp:162` | `writeTable` | Writes one file to `.tmp`, flushes it and renames it |
+| `core/fileStorage.cpp:296` | `checkLoaded` | Checks every loaded record and the loan links |
+| `core/fileStorage.cpp:192` | `writeJournal` | Writes `library.journal` with the header, CRC and all records |
+| `core/fileStorage.cpp:217` | `readValidJournal` | Reads the journal and accepts it only with a correct CRC |
+| `core/fileStorage.cpp:248` | `recoverJournal` | Finishes an interrupted save from a valid journal or deletes a damaged one |
+| `core/fileStorage.cpp:67` | `journalCrc32` | CRC-32 over header bytes 0 to 23 and all records |
+| `core/fileStorage.cpp:112` | `syncDirectory` | Flushes the folder on Linux, does nothing on Windows |
+
+### 8.8 GUI panes, forms and dialogs
+
+| File and line | Function | What it does |
+| --- | --- | --- |
+| `gui/guiRecords.cpp:771` | `guiRecordsDrawPane` | Draws one pane: title, toolbar, filter row and table |
+| `gui/guiRecords.cpp:751` | `drawToolbar` | Buttons Add, Edit, Delete and Shown (N) |
+| `gui/guiRecords.cpp:727` | `drawSearchRow` | Filter kind list with a text field or from and to fields, filters on every key press |
+| `gui/guiRecords.cpp:251` | `runSearch` | Builds the filter from the fields and refreshes the view, shows "Showing N of M" |
+| `gui/guiRecords.cpp:201` | `parseBounds` | Reads from and to values and refuses from after to |
+| `gui/guiRecords.cpp:686` | `drawTable` | Draws the table with sortable column headers |
+| `gui/guiRecords.cpp:610` | `applySort` | Passes a header click to the core sort |
+| `gui/guiRecords.cpp:287` | `beginForm` | Opens the Add or Edit form, Edit fills it from the selected row |
+| `gui/guiRecords.cpp:337` | `submitBook` | Reads the book form and calls `libraryAddBook` or `libraryEditBook` |
+| `gui/guiRecords.cpp:359` | `submitReader` | Reads the reader form and calls `libraryAddReader` or `libraryEditReader` |
+| `gui/guiRecords.cpp:438` | `beginDelete` | Opens the confirm dialog for Delete or Shown (N) |
+| `gui/guiRecords.cpp:820` | `drawDeleteByForm` | Delete by dialog with the live match count |
+| `gui/guiRecords.cpp:542` | `deleteByCriterion` | Calls `libraryDeleteBooksBy` or `libraryDeleteReadersBy` |
+| `gui/guiRecords.cpp:848` | `guiRecordsDrawDialogs` | Draws the open form or delete dialog |
+
+### 8.9 One action through the code
+
+- **Start:** `main` (guiMain.cpp:388) > `prepareLibrary` (guiMain.cpp:351) > `libraryLoad` (fileStorage.cpp:370) > `recoverJournal` (fileStorage.cpp:248) > `readTable` (fileStorage.cpp:138) > `checkLoaded` (fileStorage.cpp:296).
+- **Filter:** `drawSearchRow` (guiRecords.cpp:727) > `runSearch` (guiRecords.cpp:251) > `libraryRefreshView` (library.cpp:291) > `filterBooks` (library.cpp:249) > `bookMatches` (library.cpp:67).
+- **Sort:** `applySort` (guiRecords.cpp:610) > `sortBooks` (guiRecords.cpp:596) > `libraryRefreshView` (library.cpp:291) > `sortIndexes` (library.cpp:281) > `mergeRuns` (library.cpp:260).
+- **Add a book:** `drawToolbar` (guiRecords.cpp:751) > `beginForm` (guiRecords.cpp:287) > `guiRecordsDrawDialogs` (guiRecords.cpp:848) > `submitRecord` (guiRecords.cpp:380) > `submitBook` (guiRecords.cpp:337) > `libraryAddBook` (library.cpp:125) > `validateBookFields` (library.cpp:49).
+- **Delete by:** `drawDeleteByForm` (guiRecords.cpp:820) > `updateDeleteMatches` (guiRecords.cpp:511) > `deleteByCriterion` (guiRecords.cpp:542) > `libraryDeleteBooksBy` (library.cpp:228) > `deleteBooksMatching` (library.cpp:164).
+- **Save:** `drawMenuBar` (guiMain.cpp:156) > `saveFiles` (guiMain.cpp:58) > `librarySave` (fileStorage.cpp:411) > `writeJournal` (fileStorage.cpp:192) > `writeTable` (fileStorage.cpp:162).
+
+## 8. Likely questions and short answers
 
 Ordered by likelihood, from the list prepared for the defence. Details are in the man pages and in
 the report.
 
-### 7.1 Straight from the assignment
+### 8.1 Straight from the assignment
 
 **Where are the nested structures and the enum?**
 `Reader` contains `Loan`, and `Loan` contains two `Date` structures, `borrowed` and `returned`.
@@ -235,7 +425,7 @@ merge keeps 0, 1, 2, 3. By price, 44.61, 38.72, 19.32, 14.27 gives 3, 2, 1, 0.
 Whole cents are exact, while floating point would round. `static_assert` in `dataTypes.h` checks
 that 1000 books at 999,999 cents (999,999,000 in total) fit in an `int32_t`.
 
-### 7.2 Tricky questions
+### 8.2 Tricky questions
 
 **Why not zero the CRC field and hash the whole journal?**
 Zero bytes still change the CRC register, so a field zeroed for the calculation is not the same as
@@ -267,7 +457,7 @@ written to the files.
 Load does not check the `pad[2]` bytes. New records start from `Book book = {}` or `Reader reader = {}`
 in `submitBook` and `submitReader` (`guiRecords.cpp`), which sets the padding to zero.
 
-### 7.3 Files and recovery
+### 8.3 Files and recovery
 
 **What is the order of a Save, if the program is killed in the middle?**
 `librarySave` writes `library.journal` and flushes it, writes `books.bin.tmp` and renames it to
@@ -298,7 +488,7 @@ A file cut by one byte fails the length check, a genre 25 fails "The book genre 
 double loan fails "That book is already borrowed by another reader." The start screen shows the
 reason and the file is not changed (report Table 8).
 
-### 7.4 Architecture
+### 8.4 Architecture
 
 **Does the core know about the GUI?**
 No. `src/core` includes no ImGui or GLFW header. The GUI changes the data only through the functions
@@ -323,7 +513,7 @@ The report (4.2 and 6.2) gives about 0.09 ms by price, 0.07 ms by year and 0.25 
 They are the design history: four earlier variants, from console menus to the shipped window. Their
 files are not part of the submission.
 
-## 8. Additional questions
+## 9. Additional questions
 
 **How is input checked, and is the ISBN check digit tested?**
 The form reads texts in `submitBook` and `submitReader` (`guiRecords.cpp`), and the core checks the
@@ -375,7 +565,7 @@ or duplicate keys.
 Read the current year from the clock or a setting, fold the case of more letters with UTF-8, and
 check duplicate keys and ISBN shape on load.
 
-## 9. Top 6 to rehearse word for word
+## 10. Top 6 to rehearse word for word
 
 1. **CRC coverage and why not zeroing.** The CRC covers header bytes 0 to 23 and all records. Zero
    bytes still change the register, so `journalCrc32` hashes the parts separately.
